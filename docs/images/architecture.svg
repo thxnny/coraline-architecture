@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-40 -28 1420 1080" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a78bda"/>
+    </marker>
+  </defs>
+
+  <rect x="-40" y="-28" width="1420" height="1080" fill="#ffffff"/>
+
+  <!-- ===== TITLE ===== -->
+  <text x="0" y="6" font-size="16" font-weight="bold" fill="#1e293b">Internal Web App — AWS Network Architecture (VPC)</text>
+
+  <!-- ===== Users + DNS ===== -->
+  <rect x="40" y="34" width="240" height="72" rx="6" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="160" y="64" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Users</text>
+  <text x="160" y="84" text-anchor="middle" font-size="10.5" fill="#64748b">corporate network / VPN</text>
+
+  <rect x="330" y="34" width="250" height="72" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="455" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">DNS</text>
+  <text x="455" y="78" text-anchor="middle" font-size="10.5" fill="#64748b">Route 53 / Cloudflare</text>
+  <text x="455" y="93" text-anchor="middle" font-size="9" fill="#94a3b8">depends on existing provider · cost</text>
+
+  <!-- ===== VPC (solid) ===== -->
+  <rect x="40" y="152" width="1010" height="660" rx="12" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+  <text x="636" y="182" font-size="12.5" font-weight="bold" fill="#1e40af">AWS VPC</text>
+
+  <!-- ===== PUBLIC SUBNETS ===== -->
+  <rect x="70" y="200" width="950" height="150" rx="8" fill="#dbeafe" stroke="#3b82f6"/>
+  <text x="88" y="221" font-size="11" font-weight="bold" fill="#1e3a8a">PUBLIC SUBNETS</text>
+  <text x="1002" y="221" text-anchor="end" font-size="10" fill="#1e3a8a">route table → IGW · 2 AZs</text>
+
+  <rect x="100" y="238" width="280" height="96" rx="6" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="240" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">VPN Ingress</text>
+  <text x="240" y="289" text-anchor="middle" font-size="10" fill="#475569">Client VPN / WireGuard bastion</text>
+  <text x="240" y="305" text-anchor="middle" font-size="9" fill="#64748b">encrypted tunnel entry</text>
+
+  <rect x="410" y="238" width="250" height="96" rx="6" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="535" y="278" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">NAT Gateway</text>
+  <text x="535" y="297" text-anchor="middle" font-size="10" fill="#475569">egress for private subnets</text>
+
+  <rect x="690" y="238" width="300" height="96" rx="6" fill="#ffffff" stroke="#3b82f6"/>
+  <text x="840" y="278" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">VPN GW / Direct Connect</text>
+  <text x="840" y="297" text-anchor="middle" font-size="10" fill="#475569">tunnel to on-prem</text>
+
+  <!-- ===== PRIVATE APP SUBNETS ===== -->
+  <rect x="70" y="388" width="950" height="212" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="88" y="409" font-size="11" font-weight="bold" fill="#14532d">PRIVATE APP SUBNETS</text>
+  <text x="1002" y="409" text-anchor="end" font-size="10" fill="#14532d">route table → NAT · no public IP</text>
+
+  <rect x="100" y="428" width="360" height="60" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="280" y="453" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Internal ALB</text>
+  <text x="280" y="471" text-anchor="middle" font-size="10" fill="#475569">internal-facing · ACM/TLS</text>
+
+  <rect x="100" y="508" width="170" height="66" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="185" y="536" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Frontend</text>
+  <text x="185" y="555" text-anchor="middle" font-size="9.5" fill="#475569">ECS Fargate / EC2</text>
+
+  <rect x="290" y="508" width="170" height="66" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="375" y="536" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">API</text>
+  <text x="375" y="555" text-anchor="middle" font-size="9.5" fill="#475569">ECS Fargate / EC2</text>
+
+  <rect x="540" y="440" width="300" height="128" rx="6" fill="#ffffff" stroke="#16a34a"/>
+  <text x="690" y="490" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Amazon MWAA</text>
+  <text x="690" y="509" text-anchor="middle" font-size="10" fill="#475569">managed Apache Airflow</text>
+  <text x="690" y="525" text-anchor="middle" font-size="9.5" fill="#64748b">background / ETL</text>
+
+  <!-- ===== DATABASE SUBNET (wraps RDS only) ===== -->
+  <rect x="560" y="632" width="460" height="150" rx="8" fill="#fee2e2" stroke="#ef4444"/>
+  <text x="578" y="653" font-size="11" font-weight="bold" fill="#7f1d1d">DATABASE SUBNETS</text>
+  <text x="1002" y="653" text-anchor="end" font-size="10" fill="#7f1d1d">no internet route</text>
+  <rect x="620" y="672" width="340" height="82" rx="6" fill="#ffffff" stroke="#b91c1c"/>
+  <text x="790" y="704" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">RDS PostgreSQL · Multi-AZ</text>
+  <text x="790" y="723" text-anchor="middle" font-size="9.5" fill="#7f1d1d">publicly_accessible = false</text>
+
+  <!-- ===== External services (yellow wrap) ===== -->
+  <rect x="1074" y="210" width="292" height="370" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="1090" y="232" font-size="11" font-weight="bold" fill="#b45309">EXTERNAL SERVICES</text>
+
+  <rect x="1090" y="238" width="260" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="1220" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">1 · Public / SaaS APIs</text>
+  <text x="1220" y="289" text-anchor="middle" font-size="10" fill="#64748b">via NAT → internet</text>
+
+  <rect x="1090" y="352" width="260" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="1220" y="384" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">2 · On-Prem DB / systems</text>
+  <text x="1220" y="403" text-anchor="middle" font-size="10" fill="#64748b">via VPN GW / Direct Connect</text>
+
+  <rect x="1090" y="466" width="260" height="90" rx="6" fill="#ffffff" stroke="#64748b"/>
+  <text x="1220" y="498" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">3 · Another cloud</text>
+  <text x="1220" y="517" text-anchor="middle" font-size="10" fill="#64748b">via VPN / cloud interconnect</text>
+
+  <!-- ===== AWS Managed Services (via VPC endpoints) ===== -->
+  <rect x="40" y="852" width="640" height="120" rx="10" fill="#faf5ff" stroke="#7c3aed"/>
+  <text x="58" y="876" font-size="11" font-weight="bold" fill="#5b21b6">AWS MANAGED SERVICES · reached via NAT egress (public endpoints, outbound SG)</text>
+
+  <rect x="60" y="892" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="127" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">S3</text>
+  <text x="127" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">assets · DAGs · logs</text>
+
+  <rect x="210" y="892" width="130" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="275" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">ECR</text>
+  <text x="275" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">container images</text>
+
+  <rect x="355" y="892" width="160" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="435" y="920" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Secrets Manager</text>
+  <text x="435" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">DB creds · API keys</text>
+
+  <rect x="530" y="892" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="597" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">CloudWatch</text>
+  <text x="597" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">logs · metrics · alarms</text>
+
+  <!-- ===== INBOUND flow (solid) ===== -->
+  <line x1="200" y1="106" x2="230" y2="236" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="70" y="150" font-size="10" fill="#334155">VPN tunnel · 443</text>
+  <line x1="240" y1="334" x2="262" y2="426" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="252" y="382" font-size="10" fill="#334155">into private subnet</text>
+  <line x1="185" y1="488" x2="185" y2="506" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="191" y="502" font-size="9.5" fill="#334155">443</text>
+  <line x1="375" y1="488" x2="375" y2="506" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="381" y="502" font-size="9.5" fill="#334155">443</text>
+  <line x1="270" y1="540" x2="288" y2="540" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="410" y1="574" x2="638" y2="670" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="520" y="628" font-size="9.5" fill="#334155">5432</text>
+
+  <!-- DNS (dashed) -->
+  <line x1="280" y1="70" x2="328" y2="70" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <text x="292" y="63" font-size="9.5" fill="#64748b">DNS</text>
+
+  <!-- ===== OUTBOUND flow ===== -->
+  <line x1="620" y1="440" x2="560" y2="336" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="566" y="404" font-size="9.5" fill="#334155">egress</text>
+  <path d="M560,238 L560,124 L1220,124 L1220,236" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+  <text x="880" y="117" font-size="9.5" fill="#64748b">via IGW → internet</text>
+  <line x1="760" y1="440" x2="810" y2="336" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M990,296 L1040,296 L1040,397 L1088,397" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="998" y="352" font-size="9" fill="#334155">IPsec / DX</text>
+  <path d="M990,312 L1066,312 L1066,511 L1088,511" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="998" y="460" font-size="9" fill="#334155">VPN / interconnect</text>
+
+  <!-- ===== Frontend / API / MWAA → AWS services (via NAT, outbound SG) ===== -->
+  <line x1="250" y1="600" x2="250" y2="850" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+
+  <!-- ===== SG chain (concise) ===== -->
+  <text x="60" y="1012" font-size="10.5" fill="#64748b">Security groups: user(VPN) ─443→ alb_sg ─appPort→ app_sg ─5432→ rds_sg   ·   private subnets egress-only via NAT / VPN GW (outbound SG allows 443)</text>
+</svg>
