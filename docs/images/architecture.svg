@@ -94,29 +94,28 @@
   <text x="1220" y="498" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">3 · Another cloud</text>
   <text x="1220" y="517" text-anchor="middle" font-size="10" fill="#64748b">via VPN / cloud interconnect</text>
 
-  <!-- ===== AWS Managed Services (via VPC endpoints) ===== -->
-  <rect x="40" y="852" width="640" height="120" rx="10" fill="#faf5ff" stroke="#7c3aed"/>
-  <text x="58" y="876" font-size="11" font-weight="bold" fill="#5b21b6">AWS MANAGED SERVICES · reached via NAT egress (public endpoints, outbound SG)</text>
+  <!-- ===== AWS Managed Services ===== -->
+  <rect x="40" y="852" width="640" height="150" rx="10" fill="#faf5ff" stroke="#7c3aed"/>
+  <text x="668" y="874" text-anchor="end" font-size="11" font-weight="bold" fill="#5b21b6">AWS MANAGED SERVICES</text>
 
-  <rect x="60" y="892" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
-  <text x="127" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">S3</text>
-  <text x="127" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">assets · DAGs · logs</text>
+  <rect x="60" y="908" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="127" y="936" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">S3</text>
+  <text x="127" y="954" text-anchor="middle" font-size="9" fill="#6d28d9">static assets</text>
 
-  <rect x="210" y="892" width="130" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
-  <text x="275" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">ECR</text>
-  <text x="275" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">container images</text>
+  <rect x="210" y="908" width="130" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="275" y="936" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">ECR</text>
+  <text x="275" y="954" text-anchor="middle" font-size="9" fill="#6d28d9">image pull</text>
 
-  <rect x="355" y="892" width="160" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
-  <text x="435" y="920" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Secrets Manager</text>
-  <text x="435" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">DB creds · API keys</text>
+  <rect x="355" y="908" width="160" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="435" y="936" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">Secrets Manager</text>
+  <text x="435" y="954" text-anchor="middle" font-size="9" fill="#6d28d9">read secrets</text>
 
-  <rect x="530" y="892" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
-  <text x="597" y="920" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">CloudWatch</text>
-  <text x="597" y="938" text-anchor="middle" font-size="9" fill="#6d28d9">logs · metrics · alarms</text>
+  <rect x="530" y="908" width="135" height="64" rx="6" fill="#ffffff" stroke="#7c3aed"/>
+  <text x="597" y="936" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#5b21b6">CloudWatch</text>
+  <text x="597" y="954" text-anchor="middle" font-size="9" fill="#6d28d9">write logs &amp; metrics</text>
 
   <!-- ===== INBOUND flow (solid) ===== -->
   <line x1="200" y1="106" x2="230" y2="236" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
-  <text x="70" y="150" font-size="10" fill="#334155">VPN tunnel · 443</text>
   <line x1="240" y1="334" x2="262" y2="426" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
   <text x="252" y="382" font-size="10" fill="#334155">into private subnet</text>
   <line x1="185" y1="488" x2="185" y2="506" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
@@ -142,8 +141,17 @@
   <path d="M990,312 L1066,312 L1066,511 L1088,511" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
   <text x="998" y="460" font-size="9" fill="#334155">VPN / interconnect</text>
 
-  <!-- ===== Frontend / API / MWAA → AWS services (via NAT, outbound SG) ===== -->
-  <line x1="250" y1="600" x2="250" y2="850" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrowMuted)"/>
+  <!-- ===== Frontend + API → AWS services (orthogonal bus, via NAT) ===== -->
+  <line x1="280" y1="574" x2="280" y2="892" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="127" y1="892" x2="597" y2="892" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="127" y1="892" x2="127" y2="906" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <line x1="275" y1="892" x2="275" y2="906" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <line x1="435" y1="892" x2="435" y2="906" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <line x1="597" y1="892" x2="597" y2="906" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+
+  <!-- ===== MWAA → S3 (DAGs / plugins) ===== -->
+  <path d="M540,568 L540,800 L160,800 L160,906" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrowMuted)"/>
+  <text x="300" y="794" font-size="9" fill="#64748b">MWAA · DAGs / plugins</text>
 
   <!-- ===== SG chain (concise) ===== -->
   <text x="60" y="1012" font-size="10.5" fill="#64748b">Security groups: user(VPN) ─443→ alb_sg ─appPort→ app_sg ─5432→ rds_sg   ·   private subnets egress-only via NAT / VPN GW (outbound SG allows 443)</text>
