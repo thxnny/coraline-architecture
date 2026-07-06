@@ -14,7 +14,7 @@ sources.
 
 ## 1. Architecture
 
-<img src="docs/images/architecture.svg" alt="AWS network architecture" width="100%" />
+<img src="docs/images/architecture.svg?v=2" alt="AWS network architecture" width="100%" />
 
 - **VPN-only, no public endpoint** — users reach the **internal ALB** through a VPN
   (AWS Client VPN or a WireGuard bastion). DNS via Route 53 / Cloudflare.
@@ -30,7 +30,7 @@ sources.
 
 ## 2. Environments
 
-<img src="docs/images/environments.svg" alt="Environment topology" width="100%" />
+<img src="docs/images/environments.svg?v=2" alt="Environment topology" width="100%" />
 
 - **One Terraform codebase** — `modules/` + `envs/{dev,staging,prod}`.
 - **Three AWS accounts** — dev / staging / prod, fully isolated; each env folder
@@ -42,7 +42,7 @@ sources.
 
 ## 3. CI/CD
 
-<img src="docs/images/cicd-pipeline.svg" alt="CI/CD pipeline" width="100%" />
+<img src="docs/images/cicd-pipeline.svg?v=2" alt="CI/CD pipeline" width="100%" />
 
 - **Four GitHub Actions files** — `ci.yml` + `deploy-dev.yml` / `deploy-staging.yml`
   / `deploy-prod.yml`.
